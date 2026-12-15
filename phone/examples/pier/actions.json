@@ -1,0 +1,5 @@
+[
+  {"kind":"alert","time":"Now","sender":"Cal","message":"The boat is ready."},
+  {"kind":"sms","time":"Now","sender":"Mandy","message":"See you at the pier."},
+  {"kind":"call","time":"Now","sender":"Mandy","lines":["Hey, it's me.","Are you on your way?"]}
+]

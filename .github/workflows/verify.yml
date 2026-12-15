@@ -1,0 +1,51 @@
+name: PhoneSDK
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Verify Windows x64
+    runs-on: windows-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Choose build tools
+        shell: pwsh
+        run: |
+          rustup default stable-x86_64-pc-windows-msvc
+          if ($LASTEXITCODE) { exit 1 }
+          $vsroot = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vsroot) { throw 'MSVC not found' }
+          "VCVARS=$vsroot\VC\Auxiliary\Build\vcvars64.bat" >> $env:GITHUB_ENV
+      - name: Build, test and validate the catalog
+        shell: pwsh
+        run: |
+          ./phone/build.ps1
+          ./phone/target/release/phone-app.exe check-catalog ./phone/catalog/apps.json
+          if ($LASTEXITCODE) { exit 1 }
+          ./phone/target/release/phone-app.exe check ./phone/examples/pier
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Fetch pinned VISE headers for the optional SMS example
+        shell: pwsh
+        run: |
+          $hashes = @{
+            'vise.h'='5954C8255C20F2A4DEAC987D85D001118188DF9B5FA03E286F9D69B3FB6A6A75'
+            'vise.hpp'='25A8FEBE8578D51FD0D5204DF78BAA969FE0B9C0905DC8672B711D50D328238A'
+          }
+          foreach ($name in $hashes.Keys) {
+            $dest = "$env:RUNNER_TEMP\$name"
+            Invoke-WebRequest "https://raw.githubusercontent.com/letilav0/VISE/74ddbe1121aff1f4c135b77bec94cfd751120e7e/sdk/include/$name" -OutFile $dest
+            if ((Get-FileHash $dest).Hash -ne $hashes[$name]) { throw 'Unexpected VISE header' }
+          }
+      - name: Run C++ ABI and SMS mock tests
+        shell: cmd
+        run: |
+          call "%VCVARS%" || exit /b 1
+          cl /nologo /std:c++17 /EHsc /utf-8 /W4 /WX /Fesdk-test.exe phone\tests\sdk_smoke.cpp || exit /b 1
+          sdk-test.exe || exit /b 1
+          cl /nologo /std:c++20 /EHsc /utf-8 /W4 /WX /I"%RUNNER_TEMP%" /Fesms-test.exe phone\examples\native_sms\mock_test.cpp || exit /b 1
+          sms-test.exe || exit /b 1

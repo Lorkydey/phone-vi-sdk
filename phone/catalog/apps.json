@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "apps": [
+    {
+      "id": "pier", "name": "Pier", "author": "Lorkydey", "version": 1,
+      "summary": "A message from the marina.",
+      "layout": {
+        "version": 2, "theme": {"accent":"blue","radius":28},
+        "rows": ["heading","text","primary","pair"],
+        "pages": [["Slip 04","Meet the crew at sunset.","Call Mandy","Pier alert","Read SMS"]]
+      },
+      "actions": [
+        {"kind":"call","time":"Now","sender":"Mandy","lines":["Hey, it's me. Still at the marina?","Look for the blue awning. I saved you a seat."]},
+        {"kind":"alert","time":"Now","sender":"Cal","message":"The boat is ready."},
+        {"kind":"sms","time":"Now","sender":"Mandy","message":"Come down to the pier before the sun sets."}
+      ]
+    },
+    {
+      "id": "night_shift", "name": "Night Shift", "author": "Lorkydey", "version": 1,
+      "summary": "A tiny branching mystery.",
+      "layout": {
+        "version": 2, "theme":{"accent":"purple","surface":"charcoal","radius":24},
+        "rows":["heading","text","text","pair"],
+        "pages":[
+          ["01. Motel desk","A key under the door.","Room 8. Nobody checked in.","Go up","Call out"],
+          ["02. Upstairs","The lock clicks.","You hear a familiar tune.","Go inside","Turn back"],
+          ["03. Static","A voice on the line.","It sounds just like you.","Hang up","Listen"],
+          ["04. Sunrise","An old radio by the bed.","Your shift is over.","Replay","Go back"],
+          ["05. Loop","A key under the door.","Room 8. You checked in.","Replay","Go back"]
+        ]
+      },
+      "actions":[{"kind":"page","to":[1,3,0,0,0]},{"kind":"page","to":[2,0,4,1,2]}]
+    },
+    {
+      "id":"pocket_quiz", "name":"Pocket Quiz", "author":"Lorkydey", "version":1,
+      "summary":"Three quick ocean questions.",
+      "layout":{
+        "version":2,"theme":{"accent":"green","onAccent":"ink","radius":24},
+        "rows":["heading","text","pair","meter"],
+        "pages":[
+          ["Question 1","Which one is a mammal?","Shark","Dolphin","Progress","0"],
+          ["Question 2","Which ocean is larger?","Pacific","Atlantic","Progress","33"],
+          ["Question 3","How many hearts per octopus?","Two","Three","Progress","67"],
+          ["Perfect run","All three answers correct.","Replay","Review","Progress","100"],
+          ["Try again","That one got away.","Restart","Review","Progress","0"]
+        ]
+      },
+      "actions":[{"kind":"page","to":[4,2,4,0,0]},{"kind":"page","to":[1,4,3,0,0]}]
+    }
+  ]
+}
