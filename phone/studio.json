@@ -1,0 +1,23 @@
+{
+  "time": "Now",
+  "contacts": [
+    {
+      "name": "Mandy",
+      "alert": "New photo from the pier",
+      "sms": "That little plane you made? Just beat your score. Coffee if you can beat mine.",
+      "call": ["Hey, are you still at the marina?", "Meet me by the blue awning. I saved you a seat."]
+    },
+    {
+      "name": "Cal",
+      "alert": "Shared a location",
+      "sms": "The tide is out. You can walk all the way to the old lighthouse tonight.",
+      "call": ["Can you hear the gulls?", "I finally got the boat running. Come down when you're ready."]
+    },
+    {
+      "name": "Lorkydey",
+      "alert": "PhoneSDK is ready",
+      "sms": "Open Mango Flight from your home screen. Tap Lift to stay above the skyline.",
+      "call": ["Welcome to PhoneSDK.", "Try changing the contacts in studio.json to tell your own story."]
+    }
+  ]
+}

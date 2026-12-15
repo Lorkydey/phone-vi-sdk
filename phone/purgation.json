@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "rows": [
+    "quad",
+    "stepper",
+    "heading",
+    "metric",
+    "text",
+    "primary",
+    "pair"
+  ],
+  "pages": [
+    [
+      "Tonight 19:00",
+      "Tomorrow 19:00",
+      "Free roam",
+      "Survival",
+      "Home",
+      "Leonidas Nightmare",
+      "19:00  -  07:00",
+      "Free roam",
+      "Launch now skips to 19:00.",
+      "Launch now",
+      "Start with prep",
+      "Guide"
+    ]
+  ],
+  "theme": {
+    "background": "night",
+    "header": "charcoal",
+    "title": "white",
+    "text": "white",
+    "muted": "mist",
+    "accent": "blue",
+    "surface": "charcoal",
+    "onAccent": "white",
+    "radius": 26,
+    "gap": 14
+  }
+}

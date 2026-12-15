@@ -1,0 +1,12 @@
+/dist/
+/target/
+**/target/
+*.exe
+*.dll
+*.pdb
+*.obj
+*.asi
+*.log
+.vs/
+.idea/
+.vscode/
